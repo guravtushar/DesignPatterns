@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Parking Lot UML</title><style>body{margin:0;background:#fff}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1330" height="1013" viewBox="0 0 1330 1013" font-family="Segoe UI,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L10,5 L1,9" fill="none" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="dia-fill" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#333"/></marker>
+<marker id="dia-hollow" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#fff" stroke="#333" stroke-width="1.2"/></marker>
+</defs>
+<rect x="10" y="415" width="760" height="478" rx="8" fill="#fafafa" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="18" y="431" font-size="12" fill="#999" font-weight="bold">DOMAIN</text>
+<rect x="850" y="142" width="465" height="751" rx="8" fill="#fafafa" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="858" y="158" font-size="12" fill="#999" font-weight="bold">STRATEGIES (swappable)</text>
+<path d="M490.0,132.0 L490.0,210.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M770.0,132.0 L770.0,210.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="498.0" y="175.0" font-size="11" fill="#555" text-anchor="start">park()</text>
+<text x="778.0" y="175.0" font-size="11" fill="#555" text-anchor="start">unpark()</text>
+<path d="M465.3,265.0 L190.0,265.0 L190.0,450.0" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-fill)" marker-end="url(#open)"/>
+<text x="198.0" y="442.0" font-size="11" fill="#555" text-anchor="start">1..*</text>
+<path d="M190.0,566.0 L190.0,660.0" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-fill)" marker-end="url(#open)"/>
+<text x="198.0" y="650.0" font-size="11" fill="#555" text-anchor="start">*</text>
+<path d="M570.0,360.0 L570.0,450.0" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-hollow)" marker-end="url(#open)"/>
+<text x="578.0" y="438.0" font-size="11" fill="#555" text-anchor="start">active *</text>
+<path d="M570.0,539.0 L570.0,640.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M464.5,512.0 L410.0,512.0 L410.0,710.0 L291.8,710.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M570.0,712.0 L570.0,800.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M190.0,793.0 L190.0,855.0 L501.5,855.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M794.7,242.0 L884.0,242.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="802.7" y="236.0" font-size="11" fill="#555" text-anchor="start">uses</text>
+<path d="M955.0,350.0 L955.0,322.0 L1160.0,322.0 L1160.0,350.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4"/>
+<path d="M1045.0,322.0 L1045.0,251.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<path d="M794.7,310.0 L830.0,310.0 L830.0,530.0 L924.7,530.0" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="802.7" y="304.0" font-size="11" fill="#555" text-anchor="start">uses</text>
+<path d="M1045.0,589.0 L1045.0,650.0" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-hollow)" marker-end="url(#open)"/>
+<text x="1053.0" y="638.0" font-size="11" fill="#555" text-anchor="start">3 (by mode)</text>
+<path d="M900.0,820.0 L900.0,792.0 L1190.0,792.0 L1190.0,820.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4"/>
+<path d="M1045.0,820.0 L1045.0,792.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4"/>
+<path d="M1045.0,792.0 L1045.0,729.0" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<rect x="349.7" y="50.0" width="240.6" height="82.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="470.0" y="69.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">EntryGate</text>
+<line x1="349.7" y1="78.0" x2="590.3" y2="78.0" stroke="#3b6aa8"/>
+<text x="359.7" y="95.0" font-family="Consolas,monospace" font-size="12" fill="#222">-id: String</text>
+<line x1="349.7" y1="105.0" x2="590.3" y2="105.0" stroke="#3b6aa8"/>
+<text x="359.7" y="122.0" font-family="Consolas,monospace" font-size="12" fill="#222">+enter(vehicle, time): Ticket</text>
+<rect x="647.5" y="50.0" width="285.0" height="82.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="790.0" y="69.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ExitGate</text>
+<line x1="647.5" y1="78.0" x2="932.5" y2="78.0" stroke="#3b6aa8"/>
+<text x="657.5" y="95.0" font-family="Consolas,monospace" font-size="12" fill="#222">-id: String</text>
+<line x1="647.5" y1="105.0" x2="932.5" y2="105.0" stroke="#3b6aa8"/>
+<text x="657.5" y="122.0" font-family="Consolas,monospace" font-size="12" fill="#222">+exit(ticketId, time, mode): double</text>
+<rect x="465.3" y="210.0" width="329.4" height="150.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="630.0" y="229.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ParkingLotService</text>
+<line x1="465.3" y1="238.0" x2="794.7" y2="238.0" stroke="#3b6aa8"/>
+<text x="475.3" y="255.0" font-family="Consolas,monospace" font-size="12" fill="#222">-floors: List&lt;ParkingFloor&gt;</text>
+<text x="475.3" y="272.0" font-family="Consolas,monospace" font-size="12" fill="#222">-activeTickets: Map&lt;String, Ticket&gt;</text>
+<line x1="465.3" y1="282.0" x2="794.7" y2="282.0" stroke="#3b6aa8"/>
+<text x="475.3" y="299.0" font-family="Consolas,monospace" font-size="12" fill="#222">+addFloor(floor)</text>
+<text x="475.3" y="316.0" font-family="Consolas,monospace" font-size="12" fill="#222">+park(vehicle, entryTime): Ticket</text>
+<text x="475.3" y="333.0" font-family="Consolas,monospace" font-size="12" fill="#222">+unpark(ticketId, exitTime, mode): double</text>
+<text x="475.3" y="350.0" font-family="Consolas,monospace" font-size="12" fill="#222">+printStatus()</text>
+<rect x="25.3" y="450.0" width="329.4" height="116.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="190.0" y="469.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ParkingFloor</text>
+<line x1="25.3" y1="478.0" x2="354.7" y2="478.0" stroke="#3b6aa8"/>
+<text x="35.3" y="495.0" font-family="Consolas,monospace" font-size="12" fill="#222">-id: String</text>
+<text x="35.3" y="512.0" font-family="Consolas,monospace" font-size="12" fill="#222">-spots: List&lt;ParkingSpot&gt;</text>
+<line x1="25.3" y1="522.0" x2="354.7" y2="522.0" stroke="#3b6aa8"/>
+<text x="35.3" y="539.0" font-family="Consolas,monospace" font-size="12" fill="#222">+addSpot(spot)</text>
+<text x="35.3" y="556.0" font-family="Consolas,monospace" font-size="12" fill="#222">+reserveSpot(type): Optional&lt;ParkingSpot&gt;</text>
+<rect x="88.2" y="660.0" width="203.6" height="133.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="190.0" y="679.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ParkingSpot</text>
+<line x1="88.2" y1="688.0" x2="291.8" y2="688.0" stroke="#3b6aa8"/>
+<text x="98.2" y="705.0" font-family="Consolas,monospace" font-size="12" fill="#222">-id: String</text>
+<text x="98.2" y="722.0" font-family="Consolas,monospace" font-size="12" fill="#222">-type: VehicleType</text>
+<text x="98.2" y="739.0" font-family="Consolas,monospace" font-size="12" fill="#222">-occupied: AtomicBoolean</text>
+<line x1="88.2" y1="749.0" x2="291.8" y2="749.0" stroke="#3b6aa8"/>
+<text x="98.2" y="766.0" font-family="Consolas,monospace" font-size="12" fill="#222">+tryOccupy(): boolean</text>
+<text x="98.2" y="783.0" font-family="Consolas,monospace" font-size="12" fill="#222">+vacate()</text>
+<rect x="464.5" y="450.0" width="211.0" height="89.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="570.0" y="469.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Ticket</text>
+<line x1="464.5" y1="478.0" x2="675.5" y2="478.0" stroke="#3b6aa8"/>
+<text x="474.5" y="495.0" font-family="Consolas,monospace" font-size="12" fill="#222">-id: String</text>
+<text x="474.5" y="512.0" font-family="Consolas,monospace" font-size="12" fill="#222">-entryTime: LocalDateTime</text>
+<text x="474.5" y="529.0" font-family="Consolas,monospace" font-size="12" fill="#222">-vehicle, floor, spot</text>
+<rect x="490.4" y="640.0" width="159.2" height="72.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="570.0" y="659.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Vehicle</text>
+<line x1="490.4" y1="668.0" x2="649.6" y2="668.0" stroke="#3b6aa8"/>
+<text x="500.4" y="685.0" font-family="Consolas,monospace" font-size="12" fill="#222">-number: String</text>
+<text x="500.4" y="702.0" font-family="Consolas,monospace" font-size="12" fill="#222">-type: VehicleType</text>
+<rect x="501.5" y="800.0" width="137.0" height="103.0" rx="4" fill="#efefef" stroke="#777777" stroke-width="1.5"/>
+<text x="570.0" y="814.0" text-anchor="middle" font-size="11" font-style="italic" fill="#444">&lt;&lt;enumeration&gt;&gt;</text>
+<text x="570.0" y="833.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">VehicleType</text>
+<line x1="501.5" y1="842.0" x2="638.5" y2="842.0" stroke="#777777"/>
+<text x="511.5" y="859.0" font-family="Consolas,monospace" font-size="12" fill="#222">BIKE</text>
+<text x="511.5" y="876.0" font-family="Consolas,monospace" font-size="12" fill="#222">CAR</text>
+<text x="511.5" y="893.0" font-family="Consolas,monospace" font-size="12" fill="#222">TRUCK</text>
+<rect x="884.0" y="172.0" width="322.0" height="79.0" rx="4" fill="#fff3dc" stroke="#b9812a" stroke-width="1.5"/>
+<text x="1045.0" y="186.0" text-anchor="middle" font-size="11" font-style="italic" fill="#444">&lt;&lt;interface&gt;&gt;</text>
+<text x="1045.0" y="205.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">PricingStrategy</text>
+<line x1="884.0" y1="214.0" x2="1206.0" y2="214.0" stroke="#b9812a"/>
+<line x1="884.0" y1="224.0" x2="1206.0" y2="224.0" stroke="#b9812a"/>
+<text x="894.0" y="241.0" font-family="Consolas,monospace" font-size="12" fill="#222">+calculateFee(type, entry, exit): double</text>
+<rect x="856.9" y="350.0" width="196.2" height="65.0" rx="4" fill="#e9f6ec" stroke="#3f8a54" stroke-width="1.5"/>
+<text x="955.0" y="369.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">FlatRatePricing</text>
+<line x1="856.9" y1="378.0" x2="1053.1" y2="378.0" stroke="#3f8a54"/>
+<line x1="856.9" y1="388.0" x2="1053.1" y2="388.0" stroke="#3f8a54"/>
+<text x="866.9" y="405.0" font-family="Consolas,monospace" font-size="12" fill="#222">+calculateFee(): double</text>
+<rect x="1061.9" y="350.0" width="196.2" height="65.0" rx="4" fill="#e9f6ec" stroke="#3f8a54" stroke-width="1.5"/>
+<text x="1160.0" y="369.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">PeakHourPricing</text>
+<line x1="1061.9" y1="378.0" x2="1258.1" y2="378.0" stroke="#3f8a54"/>
+<line x1="1061.9" y1="388.0" x2="1258.1" y2="388.0" stroke="#3f8a54"/>
+<text x="1071.9" y="405.0" font-family="Consolas,monospace" font-size="12" fill="#222">+calculateFee(): double</text>
+<rect x="924.7" y="490.0" width="240.6" height="99.0" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="1045.0" y="509.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">PaymentService</text>
+<line x1="924.7" y1="518.0" x2="1165.3" y2="518.0" stroke="#3b6aa8"/>
+<text x="934.7" y="535.0" font-family="Consolas,monospace" font-size="12" fill="#222">-strategies: Map&lt;PaymentMode,</text>
+<text x="934.7" y="552.0" font-family="Consolas,monospace" font-size="12" fill="#222">             PaymentStrategy&gt;</text>
+<line x1="924.7" y1="562.0" x2="1165.3" y2="562.0" stroke="#3b6aa8"/>
+<text x="934.7" y="579.0" font-family="Consolas,monospace" font-size="12" fill="#222">+pay(mode, ticketId, amount)</text>
+<rect x="917.3" y="650.0" width="255.4" height="79.0" rx="4" fill="#fff3dc" stroke="#b9812a" stroke-width="1.5"/>
+<text x="1045.0" y="664.0" text-anchor="middle" font-size="11" font-style="italic" fill="#444">&lt;&lt;interface&gt;&gt;</text>
+<text x="1045.0" y="683.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">PaymentStrategy</text>
+<line x1="917.3" y1="692.0" x2="1172.7" y2="692.0" stroke="#b9812a"/>
+<line x1="917.3" y1="702.0" x2="1172.7" y2="702.0" stroke="#b9812a"/>
+<text x="927.3" y="719.0" font-family="Consolas,monospace" font-size="12" fill="#222">+pay(ticketId, amount): boolean</text>
+<rect x="831.5" y="820.0" width="137.0" height="65.0" rx="4" fill="#e9f6ec" stroke="#3f8a54" stroke-width="1.5"/>
+<text x="900.0" y="839.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">CashPayment</text>
+<line x1="831.5" y1="848.0" x2="968.5" y2="848.0" stroke="#3f8a54"/>
+<line x1="831.5" y1="858.0" x2="968.5" y2="858.0" stroke="#3f8a54"/>
+<text x="841.5" y="875.0" font-family="Consolas,monospace" font-size="12" fill="#222">+pay(): boolean</text>
+<rect x="976.5" y="820.0" width="137.0" height="65.0" rx="4" fill="#e9f6ec" stroke="#3f8a54" stroke-width="1.5"/>
+<text x="1045.0" y="839.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">UpiPayment</text>
+<line x1="976.5" y1="848.0" x2="1113.5" y2="848.0" stroke="#3f8a54"/>
+<line x1="976.5" y1="858.0" x2="1113.5" y2="858.0" stroke="#3f8a54"/>
+<text x="986.5" y="875.0" font-family="Consolas,monospace" font-size="12" fill="#222">+pay(): boolean</text>
+<rect x="1121.5" y="820.0" width="137.0" height="65.0" rx="4" fill="#e9f6ec" stroke="#3f8a54" stroke-width="1.5"/>
+<text x="1190.0" y="839.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">CardPayment</text>
+<line x1="1121.5" y1="848.0" x2="1258.5" y2="848.0" stroke="#3f8a54"/>
+<line x1="1121.5" y1="858.0" x2="1258.5" y2="858.0" stroke="#3f8a54"/>
+<text x="1131.5" y="875.0" font-family="Consolas,monospace" font-size="12" fill="#222">+pay(): boolean</text>
+<text x="20" y="944" font-size="12" font-weight="bold" fill="#333">Legend</text>
+<path d="M20,964 L80,964" stroke="#333" stroke-width="1.4" marker-start="url(#dia-fill)"/>
+<text x="90" y="968" font-size="12" fill="#333">composition</text>
+<path d="M210,964 L270,964" stroke="#333" stroke-width="1.4" marker-start="url(#dia-hollow)"/>
+<text x="280" y="968" font-size="12" fill="#333">aggregation</text>
+<path d="M400,964 L460,964" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="470" y="968" font-size="12" fill="#333">uses / has-a</text>
+<path d="M590,964 L650,964" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<text x="660" y="968" font-size="12" fill="#333">implements</text>
+<text x="20" y="990" font-size="11" fill="#777">Omitted for clarity: PaymentMode enum (used by PaymentService), Ticket -> ParkingFloor link.</text>
+<text x="665" y="22" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">Parking Lot - Class Diagram</text>
+</svg></body></html>
