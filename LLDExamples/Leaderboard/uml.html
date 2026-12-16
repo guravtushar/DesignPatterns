@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Leaderboard UML</title><style>body{margin:0;background:#fff}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1250" height="985" viewBox="0 0 1250 985" font-family="Segoe UI,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L10,5 L1,9" fill="none" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#333" stroke-width="1.4"/></marker>
+<marker id="dia-fill" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#333"/></marker>
+<marker id="dia-hollow" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,5 L8,0 L16,5 L8,10 z" fill="#fff" stroke="#333" stroke-width="1.2"/></marker>
+</defs>
+<rect x="830" y="175" width="400" height="330" rx="8" fill="#fafafa" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="838" y="191" font-size="12" fill="#999" font-weight="bold">STRATEGY</text>
+<rect x="330" y="615" width="480" height="300" rx="8" fill="#fafafa" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="338" y="631" font-size="12" fill="#999" font-weight="bold">OBSERVER</text>
+<rect x="395" y="50" width="358" height="118" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="574" y="69" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">LeaderboardManager</text>
+<line x1="395" y1="80" x2="753" y2="80" stroke="#3b6aa8" stroke-width="1"/>
+<text x="405" y="98" font-family="Consolas,monospace" font-size="12" fill="#222">-boards: ConcurrentHashMap&lt;String, Leaderboard&gt;</text>
+<line x1="395" y1="107" x2="753" y2="107" stroke="#3b6aa8" stroke-width="1"/>
+<text x="405" y="125" font-family="Consolas,monospace" font-size="12" fill="#222">+createLeaderboard(id, strategy): Leaderboard</text>
+<text x="405" y="142" font-family="Consolas,monospace" font-size="12" fill="#222">+getLeaderboard(id): Leaderboard</text>
+<text x="405" y="159" font-family="Consolas,monospace" font-size="12" fill="#222">+removeLeaderboard(id)</text>
+<rect x="390" y="215" width="279" height="288" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="530" y="234" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Leaderboard</text>
+<line x1="390" y1="245" x2="669" y2="245" stroke="#3b6aa8" stroke-width="1"/>
+<text x="400" y="263" font-family="Consolas,monospace" font-size="12" fill="#222">-id: String</text>
+<text x="400" y="280" font-family="Consolas,monospace" font-size="12" fill="#222">-strategy: ScoringStrategy</text>
+<text x="400" y="297" font-family="Consolas,monospace" font-size="12" fill="#222">-scores: HashMap&lt;String, ScoreEntry&gt;</text>
+<text x="400" y="314" font-family="Consolas,monospace" font-size="12" fill="#222">-ranking: TreeSet&lt;ScoreEntry&gt;</text>
+<text x="400" y="331" font-family="Consolas,monospace" font-size="12" fill="#222">-sequence: long</text>
+<text x="400" y="348" font-family="Consolas,monospace" font-size="12" fill="#222">-lock: Object  // synchronized(lock)</text>
+<text x="400" y="365" font-family="Consolas,monospace" font-size="12" fill="#222">-listeners: CopyOnWriteArrayList</text>
+<line x1="390" y1="374" x2="669" y2="374" stroke="#3b6aa8" stroke-width="1"/>
+<text x="400" y="392" font-family="Consolas,monospace" font-size="12" fill="#222">+submitScore(playerId, score)</text>
+<text x="400" y="409" font-family="Consolas,monospace" font-size="12" fill="#222">+getTopK(k): List&lt;ScoreEntry&gt;</text>
+<text x="400" y="426" font-family="Consolas,monospace" font-size="12" fill="#222">+getRank(playerId): int</text>
+<text x="400" y="443" font-family="Consolas,monospace" font-size="12" fill="#222">+getScore(playerId): long</text>
+<text x="400" y="460" font-family="Consolas,monospace" font-size="12" fill="#222">+removePlayer(playerId)</text>
+<text x="400" y="477" font-family="Consolas,monospace" font-size="12" fill="#222">+reset()</text>
+<text x="400" y="494" font-family="Consolas,monospace" font-size="12" fill="#222">+subscribe(listener)</text>
+<rect x="25" y="250" width="186" height="166" rx="4" fill="#eaf1fb" stroke="#3b6aa8" stroke-width="1.5"/>
+<text x="118" y="264" text-anchor="middle" font-size="11" font-style="italic" fill="#444">&lt;&lt;immutable&gt;&gt;</text>
+<text x="118" y="283" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ScoreEntry</text>
+<line x1="25" y1="294" x2="211" y2="294" stroke="#3b6aa8" stroke-width="1"/>
+<text x="35" y="312" font-family="Consolas,monospace" font-size="12" fill="#222">-playerId: String</text>
+<text x="35" y="329" font-family="Consolas,monospace" font-size="12" fill="#222">-score: long</text>
+<text x="35" y="346" font-family="Consolas,monospace" font-size="12" fill="#222">-sequence: long</text>
+<text x="35" y="363" font-family="Consolas,monospace" font-size="12" fill="#222">+RANK_ORDER: Comparator</text>
+<line x1="25" y1="372" x2="211" y2="372" stroke="#3b6aa8" stroke-width="1"/>
+<text x="35" y="390" font-family="Consolas,monospace" font-size="12" fill="#222">+getPlayerId(): String</text>
+<text x="35" y="407" font-family="Consolas,monospace" font-size="12" fill="#222">+getScore(): long</text>
+<rect x="885" y="215" width="272" height="71" rx="4" fill="#fff3dc" stroke="#b9812a" stroke-width="1.5"/>
+<text x="1021" y="229" text-anchor="middle" font-size="11" font-style="italic" fill="#444">&lt;&lt;interface&gt;&gt;</text>
+<text x="1021" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ScoringStrategy</text>
+<line x1="885" y1="259" x2="1157" y2="259" stroke="#b9812a" stroke-width="1"/>
+<text x="895" y="277" font-family="Consolas,monospace" font-size="12" fill="#222">+newScore(current, submitted): long</text>
+<rect x="850" y="390" width="173" height="57" rx="4" fill="#e8f5e9" stroke="#3f8f46" stroke-width="1.5"/>
+<text x="936" y="409" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">CumulativeScoring</text>
+<line x1="850" y1="420" x2="1023" y2="420" stroke="#3f8f46" stroke-width="1"/>
+<text x="860" y="438" font-family="Consolas,monospace" font-size="12" fill="#222">current + submitted</text>
+<rect x="1035" y="390" width="186" height="57" rx="4" fill="#e8f5e9" stroke="#3f8f46" stroke-width="1.5"/>
+<text x="1128" y="409" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">MaxScoring</text>
+<line x1="1035" y1="420" x2="1221" y2="420" stroke="#3f8f46" stroke-width="1"/>
+<text x="1045" y="438" font-family="Consolas,monospace" font-size="12" fill="#222">max(current, submitted)</text>
+<rect x="395" y="655" width="243" height="88" rx="4" fill="#fff3dc" stroke="#b9812a" stroke-width="1.5"/>
+<text x="517" y="669" text-anchor="middle" font-size="11" font-style="italic" fill="#444">&lt;&lt;interface&gt;&gt;</text>
+<text x="517" y="688" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">LeaderboardListener</text>
+<line x1="395" y1="699" x2="638" y2="699" stroke="#b9812a" stroke-width="1"/>
+<text x="405" y="717" font-family="Consolas,monospace" font-size="12" fill="#222">+onScoreUpdated(boardId, entry)</text>
+<text x="405" y="734" font-family="Consolas,monospace" font-size="12" fill="#222">+onNewLeader(boardId, leader)</text>
+<rect x="355" y="830" width="155" height="57" rx="4" fill="#e8f5e9" stroke="#3f8f46" stroke-width="1.5"/>
+<text x="432" y="849" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">ConsoleNotifier</text>
+<line x1="355" y1="860" x2="510" y2="860" stroke="#3f8f46" stroke-width="1"/>
+<text x="365" y="878" font-family="Consolas,monospace" font-size="12" fill="#222">prints every event</text>
+<rect x="565" y="830" width="200" height="57" rx="4" fill="#e8f5e9" stroke="#3f8f46" stroke-width="1.5"/>
+<text x="665" y="849" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">PushNotifier</text>
+<line x1="565" y1="860" x2="765" y2="860" stroke="#3f8f46" stroke-width="1"/>
+<text x="575" y="878" font-family="Consolas,monospace" font-size="12" fill="#222">pushes on new leader only</text>
+<path d="M574,168 L574,215" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-hollow)" marker-end="url(#open)"/>
+<text x="582" y="207" font-size="11" fill="#555">*</text>
+<path d="M390,333 L211,333" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-fill)" marker-end="url(#open)"/>
+<text x="219" y="325" font-size="11" fill="#555">ranking *</text>
+<path d="M669,250 L885,250" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="679" y="242" font-size="11" fill="#555">uses</text>
+<path d="M936,390 L936,338 L1021,338 L1021,286" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<path d="M1128,390 L1128,338 L1021,338" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4"/>
+<path d="M517,503 L517,655" fill="none" stroke="#333" stroke-width="1.4" marker-start="url(#dia-hollow)" marker-end="url(#open)"/>
+<text x="525" y="528" font-size="11" fill="#555">notifies *  (outside the lock)</text>
+<path d="M432,830 L432,786 L517,786 L517,743" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#tri)"/>
+<path d="M665,830 L665,786 L517,786" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4"/>
+<path d="M395,699 L118,699 L118,416" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="126" y="691" font-size="11" fill="#555">receives</text>
+<rect x="20" y="923" width="14" height="12" fill="#eaf1fb" stroke="#3b6aa8"/><text x="40" y="933" font-size="12" fill="#333">class</text>
+<rect x="95" y="923" width="14" height="12" fill="#fff3dc" stroke="#b9812a"/><text x="115" y="933" font-size="12" fill="#333">interface</text>
+<rect x="190" y="923" width="14" height="12" fill="#e8f5e9" stroke="#3f8f46"/><text x="210" y="933" font-size="12" fill="#333">implementation</text>
+<path d="M870,929 L930,929" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#tri)"/><text x="940" y="933" font-size="12" fill="#333">implements</text>
+<text x="20" y="953" font-size="11" fill="#777">Omitted for clarity: LeaderboardException. Leaderboard keeps scores (map) and ranking (set) in sync under one synchronized(lock).</text>
+<text x="625" y="26" font-size="18" font-weight="bold" fill="#111" text-anchor="middle">Leaderboard - Class Diagram</text>
+</svg></body></html>
